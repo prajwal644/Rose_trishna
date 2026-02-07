@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Trishna ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff5f7e, #ff85b3);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Main Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 35px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    max-width: 420px;
+    box-shadow: 0 0 30px rgba(255,0,100,0.6);
+    animation: fadeIn 2s ease;
+    z-index: 5;
+}
+
+h1 {
+    font-size: 2.4em;
+}
+
+.name {
+    color: #ffe6f0;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-shadow: 0 0 10px pink;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #ff2f5b;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff0033;
+    transform: scale(1.1);
+}
+
+/* Rose Formation Area */
+#roseArea {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Individual Rose */
+.rose {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0;
+}
+
+/* Hidden Message */
+.hidden {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating hearts */
+.floating {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.7;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Roses Container -->
+<div id="roseArea"></div>
+
+<!-- Love Card -->
+<div class="card">
+    <h1>Happy Rose Day 🌹</h1>
+
+    <p>
+        My Love <span class="name">Trishna ❤️</span><br><br>
+        Distance can't stop my feelings for you.<br>
+        Every rose here is only for you 🌹
+    </p>
+
+    <button onclick="startRoseFormation()">
+        Make Roses Form ❤️
+    </button>
+
+    <div id="msg" class="hidden">
+        <p>
+            Trishna 💖,<br><br>
+            You are my favorite person in this world ✨<br>
+            I miss you every single day 😘<br><br>
+            Forever Yours,<br>
+            <b>Prajwal ❤️</b>
+        </p>
+    </div>
+</div>
+
+<script>
+const roseArea = document.getElementById("roseArea");
+const heartPoints = [];
+
+/* Create Heart Shape */
+function generateHeart() {
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2 - 50;
+    const size = 14;
+
+    heartPoints.length = 0;
+
+    for (let t = 0; t < Math.PI * 2; t += 0.15) {
+
+        const x = size * 16 * Math.pow(Math.sin(t), 3);
+        const y = -size * (
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t)
+        );
+
+        heartPoints.push({
+            x: centerX + x,
+            y: centerY + y
+        });
+    }
+}
+
+/* Start Formation */
+function startRoseFormation() {
+
+    generateHeart();
+    roseArea.innerHTML = "";
+
+    heartPoints.forEach((point, i) => {
+
+        const rose = document.createElement("div");
+        rose.className = "rose";
+        rose.innerHTML = "🌹";
+
+        // Random start position
+        rose.style.left = Math.random() * window.innerWidth + "px";
+        rose.style.top = Math.random() * window.innerHeight + "px";
+
+        roseArea.appendChild(rose);
+
+        // Animate to heart
+        setTimeout(() => {
+
+            rose.style.transition = "all 3s ease";
+            rose.style.opacity = "1";
+            rose.style.left = point.x + "px";
+            rose.style.top = point.y + "px";
+
+        }, i * 40);
+    });
+
+    // Show message
+    setTimeout(() => {
+        document.getElementById("msg").style.display = "block";
+    }, 4000);
+}
+
+/* Floating Hearts */
+function createHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
